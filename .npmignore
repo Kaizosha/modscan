@@ -1,0 +1,45 @@
+# Demo and preview files
+demo.gif
+preview/
+*.gif
+*.mp4
+*.webm
+
+# Development and IDE files
+.git/
+.github/
+.vscode/
+.idea/
+.editorconfig
+
+# Test files
+test/
+tests/
+__tests__/
+*.test.js
+*.spec.js
+coverage/
+.nyc_output/
+
+# CI/CD files
+.github/
+.gitlab/
+.travis.yml
+.circleci/
+azure-pipelines.yml
+
+# Build and config files
+webpack.config.js
+rollup.config.js
+.babelrc
+babel.config.js
+tsconfig.json
+tslint.json
+
+# Personal or local development files
+*.env
+*.local
+.env*
+.DS_Store
+*.log
+node_modules/ 
