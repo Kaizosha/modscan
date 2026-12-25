@@ -3,7 +3,7 @@
 <div align="center">
 
 [![npm version](https://img.shields.io/npm/v/modscan.svg)](https://www.npmjs.com/package/modscan)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/KaizoKonpaku/modscan/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Kaizosha/modscan/blob/main/LICENSE)
 [![X](https://img.shields.io/badge/X-@KaizoKonpakuu-black)](https://x.com/KaizoKonpakuu)
 
 A powerful CLI tool to scan, analyze, and manage `node_modules` directories with an interactive terminal UI.
@@ -19,7 +19,7 @@ A powerful CLI tool to scan, analyze, and manage `node_modules` directories with
 - 📈 **Flexible Sorting**: Sort modules by size, date, name, or path
 - 🗑️ **Easy Cleanup**: Delete unnecessary `node_modules` directories
 - 🎯 **Smart Filtering**: Filter modules by status, size, or age
-- 💾 **Space Tracking**: Monitor space freed after deletion
+- 💾 **Space Tracking**: See how much space the disk really got back
 - 🚀 **Performance**: Fast and efficient scanning
 - ⌨️ **Keyboard First**: Intuitive keyboard navigation
 
@@ -36,32 +36,43 @@ npx modscan
 ## 📖 Usage
 
 ```bash
-# Scan current directory
+# Scan the current directory and everything below it
 modscan
 
-# Scan entire system
+# Scan your home folder and the shared folders of this computer
 modscan -g
 
-# Show help
+# Show help, or the version
 modscan --help
+modscan --version
 ```
 
 ## ⌨️ Keyboard Controls
 
-| Key | Action |
-|-----|--------|
-| `↑/↓` | Navigate entries |
-| `ENTER` or `R` | Start/restart scan |
-| `D` or `dd` | Delete selected directory |
-| `S` | Sort modules |
-| `F` | Filter modules |
-| `Q` or `q` | Quit application |
+| Key            | Action                                          |
+| -------------- | ----------------------------------------------- |
+| `↑/↓`          | Navigate entries                                |
+| `ENTER` or `R` | Start/restart scan                              |
+| `D` or `dd`    | Delete selected directory, at once and for good |
+| `S`            | Sort modules                                    |
+| `F`            | Filter modules                                  |
+| `Q` or `ESC`   | Quit application, or close a menu               |
+
+## 🛡️ What It Touches
+
+- Only a `node_modules` directory that lies beside a `package.json` is listed, because that one can be installed again. Those inside another `node_modules` belong to it and go with it.
+- Symbolic links are never followed, neither while scanning nor while deleting.
+- A directory that was replaced after the scan is not deleted. Scan again to see what is there now.
+- Hidden directories, `cache`, `tmp` and `temp` directories without a `package.json`, system directories and installed apps are skipped.
+- `modscan -g` scans your home folder, `/usr/local/lib`, `/opt`, `/var/www` and `/srv`, or every local drive on Windows. It stays out of other volumes mounted there, such as network drives. To scan one of those, run `modscan` inside it.
+
+**Size** is the space on disk, as `du` counts it. **Freed** is what the disk got back: a file that pnpm links from its store stays in the store and does not count. Copies that share their storage, such as APFS clones, look like ordinary files, so for those both numbers can be too high.
 
 ## 🛠️ Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/KaizoKonpaku/modscan.git
+git clone https://github.com/Kaizosha/modscan.git
 cd modscan
 
 # Install dependencies
@@ -69,6 +80,9 @@ npm install
 
 # Start development
 npm start
+
+# Run the tests
+npm test
 
 # Run linting
 npm run lint
@@ -79,7 +93,7 @@ npm run format
 
 ## 📋 Requirements
 
-- Node.js >= 10.0.0
+- Node.js >= 18.0.0
 - Terminal with Unicode support
 
 ## 🤝 Contributing

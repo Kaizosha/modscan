@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node index.js",
-    "lint": "eslint .",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint . && prettier --check .",
     "format": "prettier --write ."
   },
   "keywords": [
@@ -23,12 +24,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kaizokonpaku/modscan.git"
+    "url": "git+https://github.com/Kaizosha/modscan.git"
   },
   "bugs": {
-    "url": "https://github.com/kaizokonpaku/modscan/issues"
+    "url": "https://github.com/Kaizosha/modscan/issues"
   },
-  "homepage": "https://github.com/kaizokonpaku/modscan#readme",
+  "homepage": "https://github.com/Kaizosha/modscan#readme",
   "dependencies": {
     "blessed": "^0.1.81"
   },
@@ -37,6 +38,6 @@
     "prettier": "^3.2.5"
   },
   "engines": {
-    "node": ">=8.0.0"
+    "node": ">=18.0.0"
   }
 }
